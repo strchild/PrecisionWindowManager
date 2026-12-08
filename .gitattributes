@@ -1,4 +1,2 @@
 bin export-ignore
 .gitattributes export-ignore
-README.md export-ignore
-README.txt -text
