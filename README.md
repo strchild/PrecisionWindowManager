@@ -8,7 +8,7 @@ A free, portable, native Windows utility for precise window positioning, saved d
 - [Download standalone EXE](https://github.com/strchild/PrecisionWindowManager/releases/download/v7.3/PrecisionWindowManager-v7.3.exe) (875 KiB)
 - [Latest release](https://github.com/strchild/PrecisionWindowManager/releases/latest) · [Release history](https://github.com/strchild/PrecisionWindowManager/releases)
 
-64-bit Windows; tested on Windows 8.1 and Windows 10. No installation or compiler required. Windows 11 compatibility has not been fully verified. Extract the ZIP to a permanent folder and run the EXE. The application starts in the notification area (system tray); check the hidden-icons area if necessary.
+Compatible with 64-bit Windows 8.1, Windows 10 and Windows 11. No installation required. Extract the ZIP to a permanent folder and run the EXE. The application starts in the notification area (system tray); check the hidden-icons area if necessary.
 
 Right-click the tray icon to open Precision Window Manager, Layout Manager or Watchdog, enable Start with Windows, change administrator preferences, toggle Dark mode or exit. Closing the PWM panel hides it rather than exiting the resident application.
 
