@@ -2,10 +2,11 @@
 
 A free, portable, native Windows utility for precise window positioning, saved desktop layouts, graphical layout editing and automatic window placement.
 
-## Download — v6.9
+## Download — v7.3
 
-- **[Download ZIP](bin/PrecisionWindowManager-v6.9.zip)** (419 KiB, recommended)
-- [Download standalone EXE](bin/PrecisionWindowManager-v6.9.exe) (761 KiB)
+- **[Download ZIP](https://github.com/strchild/PrecisionWindowManager/releases/download/v7.3/PrecisionWindowManager-v7.3.zip)** (471 KiB, recommended)
+- [Download standalone EXE](https://github.com/strchild/PrecisionWindowManager/releases/download/v7.3/PrecisionWindowManager-v7.3.exe) (875 KiB)
+- [Latest release](https://github.com/strchild/PrecisionWindowManager/releases/latest) · [Release history](https://github.com/strchild/PrecisionWindowManager/releases)
 
 64-bit Windows; tested on Windows 8.1 and Windows 10. No installation or compiler required. Windows 11 compatibility has not been fully verified. Extract the ZIP to a permanent folder and run the EXE. The application starts in the notification area (system tray); check the hidden-icons area if necessary.
 
@@ -59,9 +60,13 @@ Right-click the PWM panel to enable **Respect text input focus** to suspend geom
 
 Space toggles the selected checkbox in the Layout Manager tree. Escape dismisses the modal save/delete dialogs.
 
+### Wildcard rules
+
+Right-click a window or parent entry in Layout Manager or Watchdog and select **Add wildcard** (or **Edit wildcard**). The dialog starts with the captured name or existing pattern. Use `*` for zero or more characters and `?` for exactly one character. Matching is case-insensitive and remains restricted to the captured executable and window class. Child patterns match the full document name shown in the tree; parent patterns can match the application name, document name or window title, and require an eligible primary window. Exact contextual rules take priority over wildcard contextual rules, followed by qualified and unrestricted parent rules. Ambiguous competing rules are skipped. Clearing the pattern restores the original identity. Existing saved rules are updated immediately; new Manager entries are saved with the layout. The original identity is retained. Layout files containing wildcards require v7.2 or newer; earlier layouts remain readable.
+
 ## Layout Preview
 
-Click **Preview** in Layout Manager to display the monitors and included windows graphically. Select a window by clicking its representation or selecting its entry in the tree. Repeated clicks can cycle overlapping representations. Click an empty monitor area to deselect.
+Click **Preview** in Layout Manager to display the monitors and included windows graphically. Select a window by clicking its representation or selecting its entry in the tree. With **Click-through** enabled, repeated clicks cycle overlapping representations. Disable it to retain an already-selected representation when clicking or dragging. Tab navigation remains available for overlapping windows. Click an empty monitor area to deselect.
 
 - Drag the window representation to move it, or drag any of its eight resize handles to resize it.
 - Use the maximize/restore control on a representation, or double-click its title area.
@@ -70,6 +75,10 @@ Click **Preview** in Layout Manager to display the monitors and included windows
 - Select a window to edit its exact width (**W**) and height (**H**) in pixels.
 - **Undo window** reverses the selected window's last edit; **Undo global** reverses the most recent edit across the preview.
 - Preview edits are drafts: use Layout Manager's **Apply** to reposition real windows and **Save** to commit changes to a saved layout.
+
+Right-click a virtual window and choose **Bring to front** to edit its draft stacking order. Selection alone may temporarily promote its visual representation but does not edit the saved order. Undo window and Undo global cover explicit stacking changes as well as geometry changes. Save commits the draft; Apply restores relative stacking among eligible windows without changing their topmost status. Owned windows and inaccessible windows are excluded from Z-order changes.
+
+Tab navigation proceeds by display number, maximized windows first, vertical then horizontal position, foreground Z-order, parent before child, then alphabetical name. Maximized windows bypass positional comparisons. Temporary selection promotion does not change this order.
 
 ### Preview-specific shortcuts
 
@@ -86,11 +95,11 @@ Click **Preview** in Layout Manager to display the monitors and included windows
 
 ## Watchdog
 
-Open **Watchdog** from the tray, select a saved layout, check the entries you want monitored and enable **Enable monitoring for this layout**. The resident application monitors matching windows and reapplies their saved placement as necessary, even when the Watchdog dialog is closed. Its selection is independent of the Layout Manager checkboxes. Disable monitoring when you do not want automatic repositioning. Watchdog uses saved, committed layouts rather than unsaved preview drafts. Space toggles the selected tree checkbox.
+Open **Watchdog** from the tray, select a saved layout, check the entries you want monitored and enable **Enable monitoring for this layout**. The resident application monitors matching windows and reapplies their saved placement as necessary, even when the Watchdog dialog is closed. Its selection is independent of the Layout Manager checkboxes. Disable monitoring when you do not want automatic repositioning. Watchdog uses saved, committed layouts rather than unsaved preview drafts. It enforces geometry, not Z-order. Space toggles the selected tree checkbox.
 
 ## Settings and compatibility
 
-- Use the tray's **Dark mode** option for the suite, or the individual dialog context menus for local appearance preferences.
+- Use the tray's **Dark mode** option for the suite, or the individual dialog context menus on empty areas for local appearance preferences. Dark-mode custom dialogs use subtle charcoal borders.
 - **Start with Windows** is optional. Keep the executable in its permanent location if using it.
 - Ordinary operation does not require administrator permissions. Elevated or protected windows may require running PWM with matching privileges; use administrator mode only when appropriate and authorized.
 - Windows may impose minimum sizes, resizing restrictions or other limits that prevent exact placement. Live thumbnails depend on DWM support.
@@ -98,5 +107,5 @@ Open **Watchdog** from the tray, select a saved layout, check the entries you wa
 
 ## Distribution
 
-This repository provides compiled binaries and documentation only. Source code is not distributed. The utility is offered at no charge.
+This repository provides compiled binaries and documentation only. Source code is not distributed. The utility is offered at no charge. No application telemetry is included. Older v6.9 direct repository download links remain available: [ZIP](bin/PrecisionWindowManager-v6.9.zip) and [EXE](bin/PrecisionWindowManager-v6.9.exe).
 
